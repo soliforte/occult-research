@@ -1,0 +1,115 @@
+# Allowlisted sources for ingestion.
+# License values are informational — used for the source_document.license field.
+# qps: target requests per second per domain (be polite).
+
+sources:
+  - name: wikipedia
+    base: https://en.wikipedia.org
+    license: CC-BY-SA-4.0
+    qps: 1.0
+    notes: Use REST API where possible, fall back to Firecrawl scrape.
+
+  - name: sacred-texts
+    base: https://sacred-texts.com
+    license: public-domain
+    qps: 0.5
+    notes: Most texts are pre-1923 and PD. Verify per-text.
+
+  - name: wikisource
+    base: https://en.wikisource.org
+    license: CC-BY-SA-4.0
+    qps: 1.0
+
+  - name: gutenberg
+    base: https://www.gutenberg.org
+    license: public-domain
+    qps: 0.5
+
+  - name: archive-org-texts
+    base: https://archive.org
+    license: varies
+    qps: 0.5
+    notes: Only fetch items flagged as PD or open-license; record the per-item license.
+
+  - name: arxiv
+    base: https://arxiv.org
+    license: arXiv-non-exclusive
+    qps: 0.5
+    notes: Prefer abstracts + selected sections; full PDFs only if needed.
+
+  - name: pubmed-oa
+    base: https://www.ncbi.nlm.nih.gov/pmc
+    license: varies-open-access
+    qps: 0.5
+    notes: PMC Open Access subset only.
+
+# Topic seeds — used by the seed-list builder later.
+seed_topics:
+  traditions:
+    - Hermeticism
+    - Thelema
+    - Norse heathenry
+    - Vodou
+    - Tibetan Buddhism
+    - Theosophy
+    - Discordianism
+    - Chaos magic
+    - Sufism
+    - Kabbalah
+    - Hindu Tantra
+    - Yoruba religion
+    - Druidry
+    - Wicca
+    - Gnosticism
+  fringe_science:
+    - Parapsychology
+    - Psychedelic research
+    - Stargate Project
+    - Kirlian photography
+    - Orgone
+    - Morphic resonance
+    - Cymatics
+  bridge_topics:
+    - Entheogens
+    - Meditation neuroscience
+    - Near-death experience
+    - Sleep paralysis
+    - Lucid dreaming
+
+  divination:
+    - Tarot
+    - I Ching
+    - Astrology
+    - Runes
+    - Geomancy
+    - Scrying
+    - Numerology
+    - Palmistry
+    - Cartomancy
+    - Bibliomancy
+    - Augury
+    - Necromancy
+
+  # Fictional and partly-fictional source material — game design inspiration goldmines.
+  # Wikipedia article URLs only; we never ingest the works themselves.
+  fiction:
+    - Cthulhu Mythos
+    - Necronomicon
+    - Hellboy
+    - Dune (novel)
+    - Bloodborne
+    - Control (video game)
+    - Twin Peaks
+    - Disco Elysium
+    - Warhammer 40,000
+    - Chaos (Warhammer)
+    - The Sandman (comic book)
+    - Hellraiser
+    - Annihilation (VanderMeer novel)
+    - Foucault's Pendulum
+    - Promethea
+    - House of Leaves
+    - Shin Megami Tensei
+    - Eternal Darkness
+    - Silent Hill
+    - The King in Yellow

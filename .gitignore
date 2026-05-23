@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Env & secrets
+.env
+.env.local
+*.local
+
+# Tooling caches
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+data/
+*.surrealdb
+notebooks/.ipynb_checkpoints/
+*.log
+
+# Claude Code — user-specific bits only; commit the rest of .claude/ if you have it
+.claude/settings.local.json
+
+# MCP config has a hardcoded user-specific path; recreate per-clone via `claude mcp add`
+.mcp.json
+
+# Sync-tool artifacts (e.g. Cowork name-clash backups)
+* (# Name clash *)*
+*.conflict.*
